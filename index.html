@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book of Ezra – 50-Question MCQ Quiz</title>
+  <style>
+    :root { --bg:#0f172a; --card:#111827; --ink:#e5e7eb; --sub:#9ca3af; --ok:#16a34a; --bad:#dc2626; --brand:#4f46e5; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink)}
+    header{padding:24px 16px;text-align:center;border-bottom:1px solid #1f2937;background:linear-gradient(180deg,#111827,#0f172a)}
+    header h1{margin:0;font-size:clamp(20px,4vw,32px)}
+    header p{margin:6px 0 0;color:var(--sub)}
+    main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+    .card{background:var(--card);border:1px solid #1f2937;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .q{margin:18px 0}
+    .q h3{margin:.2rem 0 .6rem;font-size:18px;line-height:1.45}
+    .q .ref{color:var(--sub);font-size:12px}
+    .opt{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;margin:8px 0;border:1px solid #1f2937;border-radius:12px;background:#0b1220;cursor:pointer}
+    .opt input{margin-top:2px}
+    .opt.correct{border-color:var(--ok);background:#052e1a}
+    .opt.wrong{border-color:var(--bad);background:#2a0b0b}
+    .exp{margin-top:8px;border-left:3px solid #334155;padding:8px 10px;color:#c7d2fe;background:#0b1220;border-radius:6px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    button{appearance:none;border:1px solid #334155;background:#1e293b;color:#e5e7eb;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+    button:hover{background:#0b1220}
+    .primary{background:var(--brand);border-color:#4338ca;color:#fff}
+    .primary:hover{background:#4338ca}
+    .muted{opacity:.8}
+    .progress{margin:10px 0;height:8px;background:#0b1220;border:1px solid #1f2937;border-radius:999px;overflow:hidden}
+    .bar{height:100%;width:0%;background:var(--brand);transition:width .2s}
+    .result{margin-top:14px;text-align:center;font-weight:800}
+    .score{font-size:28px;color:#34d399}
+    .grid{display:grid;gap:16px;grid-template-columns:1fr}
+    @media (min-width:900px){ .grid{grid-template-columns:2fr 1fr} }
+    .side .box{background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:12px}
+    .jump{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    .jump button{padding:8px 0;border-radius:8px;font-weight:700}
+    .jump .done{background:#1e293b}
+    .jump .good{background:#052e1a;border-color:#14532d;color:#86efac}
+    .jump .bad{background:#2a0b0b;border-color:#7f1d1d;color:#fecaca}
+    .hidden{display:none}
+    footer{max-width:980px;margin:0 auto 40px;padding:0 16px;color:var(--sub);text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Book of Ezra – MCQ Quiz</h1>
+    <p>50 questions • auto-scored • explanations & references</p>
+  </header>
+
+  <main class="grid">
+    <section>
+      <div class="card">
+        <div class="progress" aria-label="progress"><div class="bar" id="bar"></div></div>
+        <div id="quiz"></div>
+        <div class="btns">
+          <button id="prev">◀ Prev</button>
+          <button id="next">Next ▶</button>
+          <button id="submit" class="primary">Submit Current</button>
+          <button id="finish" class="primary">Finish & Score</button>
+          <button id="reset" class="muted">Reset</button>
+        </div>
+        <div id="overall" class="result hidden">
+          <div class="score" id="scoreText"></div>
+          <div id="summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <h3 style="margin:0 0 8px">Jump to Question</h3>
+        <div id="jumplist" class="box jump"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin:0 0 6px">About</h3>
+        <p style="margin:0;color:#cbd5e1">Static site (HTML/CSS/JS) – perfect for a free GitHub Pages college project. No server or database required.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Built for learning • Reuse with attribution</footer>
+
+  <script>
+  // --------- DATA: 50 questions from your video (cleaned) ----------
+  const questions = [
+    {q:"Who was the Persian king that allowed the Jews to return to Jerusalem in the book of Ezra?",opts:["Cyrus the Great","Darius I","Xerxes I","Artaxerxes I"],a:0,ref:"Ezra 1:1–2",expl:"Cyrus issued the decree ending the Babylonian captivity and allowing the Jews to rebuild the Temple."},
+    {q:"What was the main purpose of the Jews’ return to Jerusalem in Ezra?",opts:["Rebuild city walls","Rebuild the Temple","Reestablish trade","Conquer neighboring lands"],a:1,ref:"Ezra 1:3–4",expl:"The central mission was to rebuild the Temple as the center of worship."},
+    {q:"How many exiles returned in the first wave under Zerubbabel?",opts:["About 1,000","About 2,500","About 42,360","About 100,000"],a:2,ref:"Ezra 2:64–65",expl:"Ezra records that 42,360 people returned."},
+    {q:"What significant structure did the exiles rebuild first?",opts:["City walls","King’s palace","Temple altar","Marketplace"],a:2,ref:"Ezra 3:2",expl:"They rebuilt the altar first to restore worship and sacrifices."},
+    {q:"Who were the leaders of the first return?",opts:["Nehemiah & Mordecai","Zerubbabel & Jeshua","Ezra & Nehemiah","Haggai & Zechariah"],a:1,ref:"Ezra 2:2",expl:"Zerubbabel (a Davidic descendant) and Jeshua (high priest) led the return."},
+    {q:"How did the neighboring peoples react to the rebuilding?",opts:["Offered help","Were indifferent","Opposed & discouraged","Joined in building"],a:2,ref:"Ezra 4:1–5",expl:"They opposed and discouraged the rebuilding efforts."},
+    {q:"Which prophets encouraged the rebuilding of the Temple?",opts:["Isaiah & Jeremiah","Daniel & Ezekiel","Haggai & Zechariah","Amos & Hosea"],a:2,ref:"Ezra 5:1–2",expl:"Haggai and Zechariah urged the Jews to continue building despite opposition."},
+    {q:"What accusation was made against the Jews?",opts:["Rebellion","Theft","Espionage","Bribery"],a:0,ref:"Ezra 4:12–13",expl:"Adversaries accused the Jews of rebellion."},
+    {q:"During whose reign did temple construction stop?",opts:["Cyrus","Darius I","Xerxes I","Artaxerxes I"],a:3,ref:"Ezra 4:23–24",expl:"Work stopped under Artaxerxes I after accusations reached him."},
+    {q:"How long was construction halted?",opts:["< 1 year","≈ 2 years","≈ 10 years","≈ 15 years"],a:2,ref:"Ezra 4:24",expl:"The Temple construction was halted for about ten years."},
+    {q:"Which Persian king allowed construction to resume?",opts:["Cyrus","Darius I","Xerxes","Artaxerxes"],a:1,ref:"Ezra 6:1–12",expl:"Darius I reaffirmed Cyrus’ decree and supported the Jews."},
+    {q:"Who was Tattenai?",opts:["Scribe","Governor opposing rebuilding","High priest","Jewish leader"],a:1,ref:"Ezra 5:3–6",expl:"Tattenai was the governor who questioned and opposed the work."},
+    {q:"How did Darius respond to Tattenai’s letter?",opts:["Stopped work","Ignored it","Supported the Jews with resources","Expelled the Jews"],a:2,ref:"Ezra 6:6–12",expl:"Darius confirmed Cyrus’ decree and ordered resources be provided."},
+    {q:"What decree did Darius find from Cyrus?",opts:["Destroy the Temple","Support rebuilding","Tax the Temple","Start a new religion"],a:1,ref:"Ezra 6:3–5",expl:"He found the decree allowing Temple rebuilding."},
+    {q:"What protection did Darius give the builders?",opts:["Wealth & land","Political power","Blessings","Protection from harm"],a:3,ref:"Ezra 6:12",expl:"Darius decreed penalties for anyone who hindered the work."},
+    {q:"What items were returned from Babylon?",opts:["Scrolls","Gold & silver vessels","Priestly garments","Idols"],a:1,ref:"Ezra 1:7–11",expl:"Cyrus returned the gold and silver vessels taken by Nebuchadnezzar."},
+    {q:"Who was high priest during the rebuilding?",opts:["Eliashib","Zerubbabel","Jeshua","Ezra"],a:2,ref:"Ezra 3:2",expl:"Jeshua was high priest during the rebuilding."},
+    {q:"How did the people respond to Temple completion?",opts:["Indifference","Great joy","Fear","Started another project"],a:1,ref:"Ezra 6:16–17",expl:"They celebrated with great joy and dedication offerings."},
+    {q:"What festival did they celebrate after completion?",opts:["Passover","Yom Kippur","Hanukkah","Purim"],a:0,ref:"Ezra 6:19–22",expl:"They celebrated Passover, reinstating proper worship."},
+    {q:"When was the Temple completed?",opts:["516 BC","458 BC","444 BC","430 BC"],a:0,ref:"Ezra 6:15",expl:"It was finished in 516 BC, in Darius’ sixth year."},
+    {q:"Who led the second return?",opts:["Zerubbabel","Nehemiah","Ezra","Mordecai"],a:2,ref:"Ezra 7:1–10",expl:"Ezra led the second wave of exiles to Jerusalem."},
+    {q:"What reforms did Ezra implement?",opts:["Rebuilt walls","Restored treasures","Enforced the Law of Moses","Established trade"],a:2,ref:"Ezra 7:25–26",expl:"Ezra’s main role was enforcing the Law of Moses."},
+    {q:"How did Ezra react to intermarriage?",opts:["Praised the people","Tore garments & prayed","Ignored the issue","Left Jerusalem"],a:1,ref:"Ezra 9:3–5",expl:"Ezra tore his clothes and prayed in grief."},
+    {q:"What covenant did the people make?",opts:["Increase offerings","Keep the Sabbath","Dismiss foreign wives","Pay more taxes"],a:2,ref:"Ezra 10:3",expl:"They covenanted to dismiss foreign wives."},
+    {q:"Who assisted Ezra in teaching the Law?",opts:["Levites","Persian kings","Governors","Foreign priests"],a:0,ref:"Ezra 7:25",expl:"Levites helped Ezra teach the people."},
+    {q:"What measure did Ezra take against pagan influence?",opts:["Organized festivals","Built new altars","Forbade intermarriage","Promoted dialogue"],a:2,ref:"Ezra 10:10–12",expl:"Ezra banned intermarriage to maintain covenant purity."},
+    {q:"How long did Ezra mourn before action?",opts:["One day","One week","Several months","Until the evening sacrifice"],a:3,ref:"Ezra 10:1",expl:"He mourned until the evening sacrifice."},
+    {q:"What role did leaders and officials play?",opts:["Encouraged intermarriage","Opposed reforms","Were indifferent","Supported Ezra’s reforms"],a:3,ref:"Ezra 10:14–17",expl:"Leaders supported Ezra’s reforms."},
+    {q:"How did the assembly respond to Ezra?",opts:["Resisted","Agreed to follow his proposals","Asked for more time","Left"],a:1,ref:"Ezra 10:12",expl:"They agreed to Ezra’s proposals."},
+    {q:"What was the weather during the assembly?",opts:["Sunny","Heavy rain","Unusually warm","Snowing"],a:1,ref:"Ezra 10:9",expl:"It was raining heavily during the gathering."},
+    {q:"How many days did it take to resolve intermarriage cases?",opts:["3 days","7 days","10 days","1 month"],a:0,ref:"Ezra 10:16–17",expl:"It took three days to address the cases."},
+    {q:"Who was found guilty of intermarriage?",opts:["Only priests","Only Levites","Leaders and people","Foreign merchants only"],a:2,ref:"Ezra 9:1–2",expl:"Both leaders and people were involved."},
+    {q:"What was Ezra’s profession?",opts:["Carpenter","Scribe","Shepherd","Merchant"],a:1,ref:"Ezra 7:6",expl:"Ezra was a skilled scribe in the Law."},
+    {q:"What special skill did Ezra possess?",opts:["Architecture","Military strategy","Expert knowledge of the Law","Prophecy"],a:2,ref:"Ezra 7:10",expl:"He had expert knowledge of the Law."},
+    {q:"Which books continue Ezra’s narrative?",opts:["Genesis & Exodus","Nehemiah & Chronicles","Psalms & Proverbs","Isaiah & Jeremiah"],a:1,ref:"Context",expl:"Nehemiah continues the story; Chronicles gives related history."},
+    {q:"What did Artaxerxes instruct Ezra to do?",opts:["Assess taxes","Teach the Law and appoint judges","Build palaces","Lead military expeditions"],a:1,ref:"Ezra 7:25",expl:"Ezra was told to teach God’s Law and appoint judges."},
+    {q:"How much gold and silver did Ezra receive?",opts:["100 talents of gold","650 talents of silver","750 talents gold & 100 silver","100 talents gold & 750 silver"],a:3,ref:"Ezra 8:25–26",expl:"He received 100 talents of gold and 750 talents of silver."},
+    {q:"What authority was Ezra given over the region?",opts:["Complete military control","Religious autonomy only","Authority to collect tribute","Power to enforce God’s Law and punish non-compliance"],a:3,ref:"Ezra 7:26",expl:"Ezra could enforce God’s Law, with penalties for disobedience."},
+    {q:"What offerings were made by the returning exiles for Temple service?",opts:["Cattle and goats","Gold, silver, bronze","Burnt offerings of rams and lambs","Spices and oils"],a:2,ref:"Ezra 8:35",expl:"They offered rams, lambs, and goats as burnt offerings."},
+    {q:"How did Ezra ensure the safety of the treasures on the journey?",opts:["Hired mercenaries","Hid the treasures","Appointed priests and Levites to guard them","Relied only on prayer"],a:2,ref:"Ezra 8:24–30",expl:"Trusted priests and Levites guarded the treasures."},
+    {q:"What fast did Ezra proclaim at the river Ahava?",opts:["For wisdom","For a safe journey","For prosperity","For vengeance"],a:1,ref:"Ezra 8:21–23",expl:"They fasted to seek a safe journey from God."},
+    {q:"Who were the Nethinim and what was their role?",opts:["Priests","Temple servants","Scribes","Military leaders"],a:1,ref:"Ezra 2:43–58",expl:"Temple servants who assisted the Levites."},
+    {q:"How does Ezra contribute to understanding Jewish identity?",opts:["By detailing genealogies","By focusing on land ownership","By outlining sacrificial practices","By documenting the rebuilding of the Temple"],a:3,ref:"Context",expl:"Rebuilding the Temple re-centers worship and identity."},
+    {q:"What parallel exists between Ezra’s journey and the Exodus?",opts:["Both led by a prophet","Both ended in Jerusalem","Both crossed waters miraculously","Both were movements of liberation and return"],a:3,ref:"Context",expl:"Each was a God-guided return to covenant life."},
+    {q:"What legal autonomy was Ezra granted by the Persian king?",opts:["To collect taxes","To impose and enforce the Law of God","To declare war","To mint currency"],a:1,ref:"Ezra 7:25–26",expl:"He could impose and enforce God’s Law among the people."},
+    {q:"How does the book of Ezra highlight the theme of restoration?",opts:["Through military conquests","Through restoration of the Temple","Through political alliances","Through economic reforms"],a:1,ref:"Context",expl:"Temple restoration symbolizes spiritual renewal after exile."},
+    {q:"What challenge did Ezra face upon arrival in Jerusalem?",opts:["Economic depression","Religious apathy","Interfaith marriages","Political resistance"],a:2,ref:"Ezra 9–10",expl:"He confronted intermarriage that threatened covenant fidelity."},
+    {q:"How does Ezra’s leadership contrast with Nehemiah’s?",opts:["More diplomatic","More confrontational","More focused on construction","More focused on legal/religious matters"],a:3,ref:"Context",expl:"Ezra emphasized Law and teaching; Nehemiah emphasized building walls."},
+    {q:"In what way is Ezra portrayed as a second Moses?",opts:["Leading through a desert","Delivering new commandments","Reestablishing the Law","Performing miracles"],a:2,ref:"Context",expl:"Ezra reestablished observance of the Law for the community."},
+    {q:"What spiritual renewal did Ezra lead among the people of Jerusalem?",opts:["A renewal of prophetic visions","A revival of musical traditions","A recommitment to the Covenant","A resurgence of priestly duties"],a:2,ref:"Ezra 10",expl:"Public confession and covenant recommitment marked the renewal."}
+  ];
+  // --------- /DATA ----------
+
+  // minimal quiz engine (single-question view + jump + scoring)
+  let idx = 0;
+  const answers = new Array(questions.length).fill(null);
+
+  const quiz = document.getElementById("quiz");
+  const bar  = document.getElementById("bar");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const submitBtn = document.getElementById("submit");
+  const finishBtn = document.getElementById("finish");
+  const resetBtn = document.getElementById("reset");
+  const overall = document.getElementById("overall");
+  const scoreText = document.getElementById("scoreText");
+  const summary = document.getElementById("summary");
+  const jumplist = document.getElementById("jumplist");
+
+  function renderJump(){
+    jumplist.innerHTML = "";
+    for(let i=0;i<questions.length;i++){
+      const b = document.createElement("button");
+      b.textContent = i+1;
+      if(answers[i]!==null) b.classList.add("done");
+      b.onclick = ()=>{ idx=i; render(); };
+      jumelistAppend(b);
+    }
+  }
+  function jumelistAppend(el){ jumplist.appendChild(el); }
+
+  function render(){
+    const q = questions[idx];
+    bar.style.width = `${(idx/questions.length)*100}%`;
+    quiz.innerHTML = `
+      <div class="q">
+        <div class="ref">Question ${idx+1} of ${questions.length} • ${q.ref}</div>
+        <h3>${q.q}</h3>
+        ${q.opts.map((o,i)=>{
+          const checked = answers[idx]===i ? "checked" : "";
+          return `<label class="opt">
+                    <input type="radio" name="opt" value="${i}" ${checked}/>
+                    <div>${String.fromCharCode(65+i)}) ${o}</div>
+                  </label>`;
+        }).join("")}
+        <div class="exp hidden" id="exp"><strong>Explanation:</strong> ${q.expl}</div>
+      </div>
+    `;
+    quiz.querySelectorAll('input[name="opt"]').forEach(r=>{
+      r.addEventListener('change',e=>{
+        answers[idx] = Number(e.target.value);
+        renderJump();
+      });
+    });
+    prevBtn.disabled = idx===0;
+    nextBtn.disabled = idx===questions.length-1;
+    overall.classList.add("hidden");
+  }
+
+  function gradeCurrent(){
+    const q = questions[idx];
+    const choices = quiz.querySelectorAll(".opt");
+    choices.forEach((el,i)=>{
+      el.classList.remove("correct","wrong");
+      if(i===q.a) el.classList.add("correct");
+    });
+    if(answers[idx]!==q.a && answers[idx]!==null){
+      choices[answers[idx]].classList.add("wrong");
+    }
+    document.getElementById("exp").classList.remove("hidden");
+    paintJumpResults(false);
+  }
+
+  function paintJumpResults(finalize){
+    [...jumplist.children].forEach((btn,i)=>{
+      btn.classList.remove("good","bad");
+      if(answers[i]===null) return;
+      if(answers[i]===questions[i].a) btn.classList.add("good");
+      else if(finalize) btn.classList.add("bad");
+    });
+  }
+
+  function finish(){
+    let correct = 0, blanks = 0;
+    for(let i=0;i<questions.length;i++){
+      if(answers[i]===null) blanks++;
+      else if(answers[i]===questions[i].a) correct++;
+    }
+    scoreText.textContent = `Score: ${correct} / ${questions.length}`;
+    summary.innerHTML = blanks ? `${blanks} unanswered. Click any number to review.` : `All answered. Great!`;
+    overall.classList.remove("hidden");
+    paintJumpResults(true);
+  }
+
+  prevBtn.onclick = ()=>{ if(idx>0){ idx--; render(); } };
+  nextBtn.onclick = ()=>{ if(idx<questions.length-1){ idx++; render(); } };
+  submitBtn.onclick = gradeCurrent;
+  finishBtn.onclick = finish;
+  resetBtn.onclick = ()=>{
+    answers.fill(null); idx=0; render(); renderJump();
+    overall.classList.add("hidden");
+  };
+
+  // init
+  render(); renderJump();
+  </script>
+</body>
+</html>
